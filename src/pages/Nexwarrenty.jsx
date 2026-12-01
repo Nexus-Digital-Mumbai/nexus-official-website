@@ -1,5 +1,7 @@
 import GlassButton from '../components/GlassButton';
 import GradientText from '../components/GradientText';
+import FAQSection from '../components/FAQSection';
+import { NEXWARRANTY_FAQS } from '../data/faqs';
 import { useState } from 'react';
 import PhotoBand from '../components/PhotoBand';
 import Container from '../components/Container';
@@ -66,7 +68,7 @@ export default function Nexwarrenty() {
       {/* ── PRODUCT HERO ─────────────────────────────────────────── */}
       <header className="relative overflow-hidden pt-[150px] pb-24">
         <Container className="relative z-10 grid items-center gap-16 min-[960px]:grid-cols-[1.05fr_0.95fr]">
-          <div className="translate-y-6 opacity-0 animate-fade-up">
+          <div>
             <PillarBadge kind="product" className="mb-6" />
             <div className="mb-5 flex items-center gap-4">
               <PillarIcon id="nexwarranty" />
@@ -96,7 +98,7 @@ export default function Nexwarrenty() {
               </GlassButton>
             </div>
           </div>
-          <div className="flex translate-y-6 justify-center opacity-0 animate-fade-up [animation-delay:250ms]">
+          <div className="flex justify-center">
             <NexWarrantyCertificateVisual />
           </div>
         </Container>
@@ -133,7 +135,7 @@ export default function Nexwarrenty() {
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
             <div data-reveal data-tilt className="glass-panel translate-y-6 rounded-2xl p-9.5 opacity-0 shadow-glass transition-all duration-500 ease-out data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100">
               <h3 className="mb-6 flex items-center gap-2.5 border-b-2 border-line pb-4 text-[1.3rem] text-navy">
-                <span>✔️</span> WHAT'S COVERED
+                <span aria-hidden="true">✔️</span> WHAT'S COVERED
               </h3>
               <ul className="list-none">
                 {covered.map((item) => (
@@ -145,7 +147,7 @@ export default function Nexwarrenty() {
             </div>
             <div data-reveal data-tilt className="glass-panel translate-y-6 rounded-2xl p-9.5 opacity-0 shadow-glass transition-all delay-150 duration-500 ease-out data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100">
               <h3 className="mb-6 flex items-center gap-2.5 border-b-2 border-line pb-4 text-[1.3rem] text-red-500">
-                <span>❌</span> NOT COVERED
+                <span aria-hidden="true">❌</span> NOT COVERED
               </h3>
               <ul className="list-none">
                 {notCovered.map((item) => (
@@ -163,25 +165,34 @@ export default function Nexwarrenty() {
         <Container>
           <div className="mb-12">
             <Eyebrow>PRICING</Eyebrow>
-            <h2 className="mb-3 text-[clamp(1.9rem,3vw,2.6rem)] text-slate-900"><GradientText>Plan price as % of device value.</GradientText></h2>
+            <h2 id="warranty-pricing-heading" className="mb-3 text-[clamp(1.9rem,3vw,2.6rem)] text-slate-900"><GradientText>Plan price as % of device value.</GradientText></h2>
             <p className="max-w-[56ch] text-slate-600">Choose your coverage duration. All prices are a percentage of device purchase price.</p>
           </div>
 
-          <div data-reveal className="glass-panel translate-y-6 overflow-x-auto rounded-[14px] opacity-0 shadow-glass transition-all duration-700 ease-out data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100">
+          <div
+            data-reveal
+            tabIndex={0}
+            role="region"
+            aria-labelledby="warranty-pricing-caption"
+            className="glass-panel translate-y-6 overflow-x-auto rounded-[14px] opacity-0 shadow-glass transition-all duration-700 ease-out data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100"
+          >
             <table className="w-full min-w-[820px] border-collapse font-mono">
+              <caption id="warranty-pricing-caption" className="sr-only">
+                NexWarranty extended warranty plan cost as a percentage of device purchase price by appliance category and coverage duration (1 to 4 years)
+              </caption>
               <thead>
                 <tr>
-                  <th className="border border-line bg-navy p-4 text-left text-[0.72rem] font-semibold tracking-[0.04em] text-white uppercase">Product category</th>
-                  <th className="border border-line bg-navy p-4 text-[0.72rem] font-semibold tracking-[0.04em] text-white uppercase">1 year</th>
-                  <th className="border border-line bg-navy p-4 text-[0.72rem] font-semibold tracking-[0.04em] text-white uppercase">2 years</th>
-                  <th className="border border-line bg-navy p-4 text-[0.72rem] font-semibold tracking-[0.04em] text-white uppercase">3 years</th>
-                  <th className="border border-line bg-navy p-4 text-[0.72rem] font-semibold tracking-[0.04em] text-white uppercase">4 years</th>
+                  <th scope="col" className="border border-line bg-navy p-4 text-left text-[0.72rem] font-semibold tracking-[0.04em] text-white uppercase">Product category</th>
+                  <th scope="col" className="border border-line bg-navy p-4 text-center text-[0.72rem] font-semibold tracking-[0.04em] text-white uppercase">1 year</th>
+                  <th scope="col" className="border border-line bg-navy p-4 text-center text-[0.72rem] font-semibold tracking-[0.04em] text-white uppercase">2 years</th>
+                  <th scope="col" className="border border-line bg-navy p-4 text-center text-[0.72rem] font-semibold tracking-[0.04em] text-white uppercase">3 years</th>
+                  <th scope="col" className="border border-line bg-navy p-4 text-center text-[0.72rem] font-semibold tracking-[0.04em] text-white uppercase">4 years</th>
                 </tr>
               </thead>
               <tbody>
                 {pricingRows.map((row) => (
                   <tr key={row[0]} className="even:bg-paper hover:bg-cyan-500/8">
-                    <td className="border border-line p-4 text-left font-body text-[0.85rem] font-semibold text-slate-900">{row[0]}</td>
+                    <th scope="row" className="border border-line p-4 text-left font-body text-[0.85rem] font-semibold text-slate-900">{row[0]}</th>
                     {row.slice(1).map((val, i) => (
                       <td key={i} className="border border-line p-4 text-center text-[0.85rem] font-semibold text-navy">{val}</td>
                     ))}
@@ -191,7 +202,7 @@ export default function Nexwarrenty() {
             </table>
           </div>
           <p className="mt-6 text-center font-display text-[1.05rem] font-bold text-red-500">
-            ⚠️ Plan Available for Max device Price of 20 Lakh
+            <span aria-hidden="true">⚠️ </span>Plan Available for Max device Price of ₹20 Lakh
           </p>
         </Container>
       </section>
@@ -206,7 +217,10 @@ export default function Nexwarrenty() {
               <img
                 src="https://images.unsplash.com/photo-1562941995-17dc31eaaf6d?fm=jpg&q=80&w=1200&auto=format&fit=crop"
                 alt="Technician repairing an electronic device"
+                width="1200"
+                height="960"
                 loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover [filter:saturate(0.94)]"
               />
               <span className="absolute bottom-4 left-4 z-[2] rounded-full bg-[rgba(5,10,18,0.55)] px-2.5 py-1 font-mono text-[0.78rem] text-slate-50 backdrop-blur-xs">
@@ -233,20 +247,20 @@ export default function Nexwarrenty() {
           <div data-reveal className="glass-panel grid translate-y-6 grid-cols-1 gap-5.5 rounded-2xl p-10.5 opacity-0 shadow-glass transition-all duration-700 ease-out data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100 sm:grid-cols-2 lg:grid-cols-3">
             {benefits.map((b) => (
               <div key={b.label} className="flex items-start gap-2.5 text-[0.95rem] font-medium">
-                <span className="shrink-0 text-navy">{b.icon}</span> {b.label}
+                <span className="shrink-0 text-navy" aria-hidden="true">{b.icon}</span> {b.label}
               </div>
             ))}
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2">
             <div className="glass-panel rounded-2xl border-t-4 border-navy p-9.5 shadow-glass">
-              <h3 className="mb-4 text-[1.15rem] text-navy">📌 IMPORTANT POINTS TO CONSIDER</h3>
+              <h3 className="mb-4 text-[1.15rem] text-navy"><span aria-hidden="true">📌 </span>IMPORTANT POINTS TO CONSIDER</h3>
               <p className="text-[0.95rem] leading-[1.6] text-slate-900">
                 To qualify, your device needs at least 12 months of valid Indian warranty and must be free of pre-existing issues. Repairs are handled at approved centers, with complimentary transportation included if needed.
               </p>
             </div>
             <div className="glass-panel rounded-2xl border-t-4 border-navy p-9.5 shadow-glass">
-              <h3 className="mb-4 text-[1.15rem] text-navy">⚖️ MAXIMUM LIABILITY</h3>
+              <h3 className="mb-4 text-[1.15rem] text-navy"><span aria-hidden="true">⚖️ </span>MAXIMUM LIABILITY</h3>
               <p className="text-[0.95rem] leading-[1.6] text-slate-900">
                 The total coverage available will be limited to the product's initial purchase price. When the sum of all repair or replacement expenses equals this amount, the warranty will be regarded as complete, and no additional responsibilities will remain.
               </p>
@@ -254,16 +268,24 @@ export default function Nexwarrenty() {
           </div>
 
           <div className="mt-10 rounded-2xl glass-callout p-9.5 text-center text-navy shadow-glass">
-            <h3 className="mb-3 font-display text-[1.4rem] tracking-[0.04em]">📞 RAISE A SERVICE REQUEST</h3>
+            <h3 className="mb-3 font-display text-[1.4rem] tracking-[0.04em]"><span aria-hidden="true">📞 </span>RAISE A SERVICE REQUEST</h3>
             <p className="mb-6 opacity-90">Have an issue with your device? Call our support desk directly to register a service request.</p>
             <GlassButton
-              href="tel:7710070322"
+              href="tel:+917710070322"
               className="text-xl">
-              <span>📞</span> 7710070322
+              <span aria-hidden="true">📞</span> 7710070322
             </GlassButton>
           </div>
         </Container>
       </section>
+
+      {/* ── FAQ ───────────────────────────────────────────────────── */}
+      <FAQSection
+        id="nexwarranty-faq"
+        title="NexWarranty questions, answered."
+        items={NEXWARRANTY_FAQS}
+        groupName="nexwarranty-faq"
+      />
     </>
   );
 }
@@ -342,25 +364,27 @@ function WarrantyCalculator() {
                 <input
                   id="wc-value"
                   type="number"
+                  inputMode="numeric"
                   min="1"
                   max="2000000"
                   placeholder="e.g. 50000"
                   value={deviceValue}
                   onChange={(e) => setDeviceValue(e.target.value)}
+                  aria-describedby="wc-value-hint"
                   className="w-full rounded-xl border-2 border-line bg-white px-4 py-3.5 text-[0.95rem] text-slate-900 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/30"
                 />
-                <p className="mt-1.5 text-[0.78rem] text-slate-500">Maximum device price: ₹20,00,000</p>
+                <p id="wc-value-hint" className="mt-1.5 text-[0.78rem] text-slate-500">Maximum device price: ₹20,00,000</p>
                 {numVal > MAX_DEVICE_VALUE && (
-                  <p className="mt-1 text-[0.82rem] font-semibold text-red-500">⚠️ Plan not available above ₹20 Lakh</p>
+                  <p role="alert" className="mt-1 text-[0.82rem] font-semibold text-red-500"><span aria-hidden="true">⚠️ </span>Plan not available above ₹20 Lakh</p>
                 )}
               </div>
             </div>
 
             {/* Results */}
-            <div className="flex flex-col justify-center">
+            <div className="flex flex-col justify-center" aria-live="polite">
               {!isValid && (
                 <div className="flex h-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-line py-12 text-center text-slate-400">
-                  <span className="mb-3 text-4xl">🧮</span>
+                  <span className="mb-3 text-4xl" aria-hidden="true">🧮</span>
                   <p className="text-[0.9rem]">Select a product and enter device value<br />to see your warranty price.</p>
                 </div>
               )}
@@ -382,7 +406,7 @@ function WarrantyCalculator() {
                       </div>
                     );
                   })}
-                  <p className="mt-2 text-[0.78rem] text-slate-500">*Prices are indicative. Final price may vary. GST & taxes extra.</p>
+                  <p className="mt-2 text-[0.78rem] text-slate-500">*Prices are indicative. Final price may vary. GST &amp; taxes extra.</p>
                 </div>
               )}
             </div>

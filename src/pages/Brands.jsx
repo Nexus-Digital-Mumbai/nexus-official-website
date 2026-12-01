@@ -32,7 +32,7 @@ export default function Brands() {
                   className="glass-panel group flex h-full flex-col overflow-hidden rounded-2xl shadow-glass transition duration-300 hover:-translate-y-1 hover:shadow-glass-lg"
                 >
                   <div className="logo-backplate flex aspect-[16/10] items-center justify-center bg-white p-8">
-                    <img src={b.logo} alt={b.name} loading="lazy" className="max-h-full w-auto object-contain" />
+                    <img src={b.logo} alt={b.name} loading="lazy" decoding="async" className="max-h-full w-auto object-contain" />
                   </div>
                   <div className="flex flex-1 flex-col p-7">
                     <p className="mb-2 font-mono text-[0.7rem] tracking-[0.12em] text-pink-700 uppercase">Partner · {b.partner}</p>

@@ -59,8 +59,8 @@ export default function Navbar({ dark, onToggleTheme }) {
   let activeHref = currentPath;
   if (currentPath.startsWith('/brands')) {
     activeHref = '/brands';
-  } else if (currentPath === '/nexwarranty') {
-    activeHref = '/nexwarrenty';
+  } else if (currentPath === '/nexwarrenty') {
+    activeHref = '/nexwarranty';
   }
 
   useEffect(() => {
@@ -100,7 +100,7 @@ export default function Navbar({ dark, onToggleTheme }) {
   const items = [
     { label: 'IT Solutions', href: '/it-solutions' },
     { label: 'NexLock', href: '/nexlock' },
-    { label: 'NexWarranty', href: '/nexwarrenty' },
+    { label: 'NexWarranty', href: '/nexwarranty' },
     { label: 'Brands', href: '/brands', dropdown: brandsDropdown },
     { label: 'About', href: '/about' },
     { label: 'Careers', href: '/careers' },
@@ -113,6 +113,8 @@ export default function Navbar({ dark, onToggleTheme }) {
       <img
         src={dark ? '/nexus-logo-white.png' : '/nexus-logo.png'}
         alt="NEXUS"
+        width="353"
+        height="120"
         className="h-7 sm:h-8 w-auto max-h-[32px] object-contain transition-all duration-300"
       />
     </div>

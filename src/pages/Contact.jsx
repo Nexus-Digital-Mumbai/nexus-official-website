@@ -30,23 +30,24 @@ export default function Contact() {
         <Container>
           <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-2">
             <div data-reveal data-tilt className="glass-panel translate-y-6 rounded-2xl p-10 opacity-0 shadow-glass transition-all duration-500 ease-out data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100">
-              <h3 className="mb-6 text-2xl">Office Details</h3>
+              <h2 className="mb-6 text-2xl">Office Details</h2>
 
               <div className="mb-6 flex items-start gap-4">
-                <span className="text-2xl">📍</span>
+                <span className="text-2xl" aria-hidden="true">📍</span>
                 <div>
                   <strong>Headquarters</strong>
-                  <br />
-                  Shop no 14, Vasydev App, Panchayat Road
-                  <br />
-                  Opp. to Sona Udyog, Andheri East
-                  <br />
-                  Mumbai 400069, Maharashtra
+                  <address className="not-italic">
+                    Shop no 14, Vasydev App, Panchayat Road
+                    <br />
+                    Opp. to Sona Udyog, Andheri East
+                    <br />
+                    Mumbai 400069, Maharashtra
+                  </address>
                 </div>
               </div>
 
               <div className="mb-6 flex items-start gap-4">
-                <span className="text-2xl">✉️</span>
+                <span className="text-2xl" aria-hidden="true">✉️</span>
                 <div>
                   <strong>Email Us</strong>
                   <br />
@@ -57,18 +58,18 @@ export default function Contact() {
               </div>
 
               <div className="mb-6 flex items-start gap-4">
-                <span className="text-2xl">📞</span>
+                <span className="text-2xl" aria-hidden="true">📞</span>
                 <div>
                   <strong>Call Us</strong>
                   <br />
-                  <a href="tel:7710070322" className="font-medium text-navy no-underline hover:text-cyan-500">
+                  <a href="tel:+917710070322" className="font-medium text-navy no-underline hover:text-cyan-500">
                     7710070322
                   </a>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
-                <span className="text-2xl">🧾</span>
+                <span className="text-2xl" aria-hidden="true">🧾</span>
                 <div>
                   <strong>GSTIN</strong>
                   <br />

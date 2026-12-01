@@ -2,7 +2,14 @@ import { Suspense, useEffect } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { breadcrumbs, byPath, missing } from '../data/pages';
 import { metadata } from '../data/metadata';
+
 const pillarViews = { 'it-solutions': 'ITSolutions', nexlock: 'Nexlock', nexwarranty: 'Nexwarrenty' };
+const legacyRedirects = {
+  '/nexwarrenty': '/nexwarranty',
+  '/nexwarrenty/privacy': '/nexwarranty/privacy',
+  '/nexwarrenty/terms': '/nexwarranty/terms',
+};
+
 function Pillar({ pillar }) {
   return <article className="mx-auto max-w-4xl px-6 pt-36 pb-16"><h1>{pillar.name}</h1><p>{pillar.summary}</p>
     <ul>{pillar.points.map(point => <li key={point}>{point}</li>)}</ul></article>;
@@ -48,12 +55,12 @@ export default function PageContent({ views }) {
     document.head.querySelectorAll('[data-page-head]').forEach(node => node.remove());
     document.head.append(fragment);
   }, [record]);
-  if (path === '/nexwarranty') return <Navigate replace to={'/nexwarrenty' + search + hash} />;
+  if (legacyRedirects[path]) return <Navigate replace to={legacyRedirects[path] + search + hash} />;
   const name = record.pillar ? pillarViews[record.pillar.id] : legalViews[record.view] || record.view;
   const View = views[name] || (record.pillar ? Pillar : Missing);
   const trail = breadcrumbs(record);
   return <main id="main-content" tabIndex={-1}>
-    <Suspense fallback={<p role="status" className="px-6 pt-36">Loading page?</p>}>
+    <Suspense fallback={<p role="status" className="px-6 pt-36">Loading page…</p>}>
       <View key={path} {...record} />
       <ScrollToTop />
     </Suspense>
@@ -65,4 +72,3 @@ export default function PageContent({ views }) {
     </nav>}
   </main>;
 }
-

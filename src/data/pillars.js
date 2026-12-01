@@ -16,6 +16,7 @@ export const PILLARS = [
     kindLabel: 'Client services',
     code: 'NX–ITS',
     to: '/it-solutions',
+    updatedAt: '2026-12-01',
     tagline: 'Software engineering for businesses.',
     summary:
       'Websites, web and mobile apps, custom software and CRMs — built new, or maintained, fixed and modernized when they already exist.',
@@ -43,6 +44,7 @@ export const PILLARS = [
     kindLabel: 'Nexus product',
     code: 'NX–LCK',
     to: '/nexlock',
+    updatedAt: '2026-12-01',
     tagline: 'Smart device lock & EMI recovery platform.',
     summary:
       'An Android app and dashboard for device-finance businesses that restricts a financed phone when an EMI is overdue — and restores it once payment is confirmed.',
@@ -69,7 +71,8 @@ export const PILLARS = [
     kind: 'product',
     kindLabel: 'Nexus product',
     code: 'NX–WRT',
-    to: '/nexwarrenty',
+    to: '/nexwarranty',
+    updatedAt: '2026-12-01',
     tagline: 'Extended warranty for home appliances & electronics.',
     summary:
       'Protection that starts where the brand warranty ends — 100% parts and labour, zero depreciation, and doorstep pickup and drop.',

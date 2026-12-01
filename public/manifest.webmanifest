@@ -1,0 +1,21 @@
+{
+  "name": "Nexus — IT Solutions, NexLock & NexWarranty",
+  "short_name": "Nexus",
+  "description": "Nexus builds custom websites, mobile apps, and CRMs in Mumbai, India, and operates NexLock and NexWarranty.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f6fc",
+  "theme_color": "#061A40",
+  "icons": [
+    {
+      "src": "/favicon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}

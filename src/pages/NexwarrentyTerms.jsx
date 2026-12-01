@@ -113,11 +113,11 @@ export default function NexwarrentyTerms() {
         title={
           <>
             <span className="text-gradient-brand">Terms &amp; Conditions</span>
-            {' '}for Nexwarrenty
+            {' '}for NexWarranty
           </>
         }
         lede="Please read these Terms of Use carefully before using nexusdig.in. By accessing or using any part of this Site, you agree to be bound by these Terms of Use and our linked Privacy Policy."
-        ctaButtons={[{ label: '← Back to Nexwarrenty', to: '/nexwarrenty', secondary: true }]}
+        ctaButtons={[{ label: '← Back to NexWarranty', to: '/nexwarranty', secondary: true }]}
         style={{ minHeight: '44vh', paddingTop: '120px', paddingBottom: '2rem' }}
       />
 
@@ -135,10 +135,10 @@ export default function NexwarrentyTerms() {
               </span>
               <div>
                 <p className="font-mono text-xs tracking-widest text-slate-500 uppercase">
-                  Nexwarrenty — Nexus Digital Services Pvt. Ltd.
+                  NexWarranty — Nexus Digital Services Pvt. Ltd.
                 </p>
                 <p className="text-sm font-semibold text-slate-800">
-                  Governing jurisdiction: Mumbai, India
+                  Governing jurisdiction: Mumbai, India &nbsp;·&nbsp; Last updated: July 2026
                 </p>
               </div>
             </div>

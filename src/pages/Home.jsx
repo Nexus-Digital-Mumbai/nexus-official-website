@@ -5,7 +5,9 @@ import ThreePillarsSection from '../components/ThreePillarsSection';
 import ITSolutionsSection from '../components/ITSolutionsSection';
 import NexLockSection from '../components/NexLockSection';
 import NexWarrantySection from '../components/NexWarrantySection';
+import FAQSection from '../components/FAQSection';
 import ContactCTASection from '../components/ContactCTASection';
+import { HOME_FAQS } from '../data/faqs';
 import useScrollReveal from '../hooks/useScrollReveal';
 import useCountUp from '../hooks/useCountUp';
 import useTiltEffect from '../hooks/useTiltEffect';
@@ -35,7 +37,15 @@ export default function Home() {
       {/* ── 5. NEXWARRANTY PRODUCT SECTION (NX-WRT) ── */}
       <NexWarrantySection />
 
-      {/* ── 6. PREMIUM CONTACT CTA SECTION ── */}
+      {/* ── 6. FREQUENTLY ASKED QUESTIONS ── */}
+      <FAQSection
+        id="home-faq"
+        title="Questions about Nexus."
+        items={HOME_FAQS}
+        groupName="home-faq"
+      />
+
+      {/* ── 7. PREMIUM CONTACT CTA SECTION ── */}
       <ContactCTASection />
     </>
   );

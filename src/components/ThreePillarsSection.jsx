@@ -145,7 +145,7 @@ export default function ThreePillarsSection() {
         {/* Section Heading */}
         <div className="mx-auto mb-16 max-w-[720px] text-center">
           <p className="mb-2 font-mono text-xs text-slate-500">01 · WHAT NEXUS DOES</p>
-          <h2 className="text-[clamp(2.1rem,3.6vw,3.2rem)] font-serif font-bold text-[#061A40] tracking-tight opacity-0"><GradientText>
+          <h2 className="text-[clamp(2.1rem,3.6vw,3.2rem)] font-serif font-bold text-[#061A40] tracking-tight"><GradientText>
             One company. <span className="italic font-serif">Three pillars.</span>
           </GradientText></h2>
           <p className="mt-4 text-slate-600">We engineer software for other businesses, and we build technology products of our own. Each pillar has its own focus — all three share the same Nexus team and standards.</p>
