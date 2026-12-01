@@ -10,6 +10,7 @@ RewriteRule ^nexwarrenty(/privacy|/terms)?/?$ https://nexusdig.in/nexwarranty$1 
 RewriteCond %{THE_REQUEST} \s/+index\.html[?\s]
 RewriteRule ^index\.html$ / [R=301,L]
 RewriteCond %{ENV:REDIRECT_STATUS} !^404$
+RewriteCond %{REQUEST_URI} !^/google[0-9a-f]+\.html$
 RewriteCond %{THE_REQUEST} \s/+[^?\s]+\.html[?\s]
 RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule ^(.+)\.html$ /$1 [R=301,L]
