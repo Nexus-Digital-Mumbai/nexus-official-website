@@ -22,13 +22,13 @@ export default function About() {
           <p className="mb-4.5 inline-flex items-center gap-2.5 font-mono text-[0.78rem] tracking-[0.14em] text-navy uppercase before:h-px before:w-5.5 before:bg-pink-500 before:content-['']">
             ABOUT NEXUS
           </p>
-          <h1 className="mb-5 translate-y-6 text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.08] opacity-0 animate-fade-up">
+          <h1 className="mb-5 text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.08]">
             One team behind <span className="text-gradient-brand">all three pillars.</span>
           </h1>
-          <p className="mx-auto max-w-[56ch] translate-y-6 text-[clamp(1.02rem,1.5vw,1.18rem)] text-slate-600 opacity-0 animate-fade-up [animation-delay:150ms]">
+          <p className="mx-auto max-w-[56ch] text-[clamp(1.02rem,1.5vw,1.18rem)] text-slate-600">
             Industry operators and software engineers under one roof — building software for clients, and running NexLock and NexWarranty ourselves.
           </p>
-          <div className="mt-9 flex translate-y-5 flex-wrap justify-center gap-3 opacity-0 animate-fade-up [animation-delay:300ms]">
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
             {PILLARS.map((p) => (
               <Link key={p.id} to={p.to} className="glass-panel inline-flex items-center gap-2.5 rounded-full py-1.5 pr-4 pl-1.5 shadow-glass transition hover:shadow-glass-lg">
                 <PillarIcon id={p.id} size="h-8 w-8" iconSize={16} />
@@ -44,7 +44,7 @@ export default function About() {
         <Container>
           <div data-reveal className={`grid grid-cols-1 items-center gap-12 md:grid-cols-2 ${reveal}`}>
             <div className="relative aspect-5/4 overflow-hidden rounded-[18px] border border-white/80 shadow-glass-lg">
-              <img src={nexusTeam} alt="The Nexus team at the headquarters office" loading="lazy" className="h-full w-full object-cover" />
+              <img src={nexusTeam} alt="The Nexus team at the headquarters office" width="1024" height="768" loading="lazy" decoding="async" className="h-full w-full object-cover" />
             </div>
             <div>
               <Eyebrow>HOW NEXUS WORKS</Eyebrow>
@@ -83,6 +83,7 @@ export default function About() {
                     src={m.photo}
                     alt={`${m.name}, ${m.role}`}
                     loading="lazy"
+                    decoding="async"
                     style={{ objectPosition: m.focus }}
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />

@@ -101,32 +101,32 @@ export default function Collaborate() {
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <div data-reveal data-tilt className="glass-panel translate-y-6 rounded-2xl p-7 opacity-0 shadow-glass transition-all duration-500 ease-out hover:-translate-y-1.5 data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100">
-              <div className="mb-4 text-3xl">🛡️</div>
-              <h4 className="mb-2 text-lg text-navy">NexWarranty for Retailers</h4>
+              <div className="mb-4 text-3xl" aria-hidden="true">🛡️</div>
+              <h3 className="mb-2 text-lg text-navy">NexWarranty for Retailers</h3>
               <p className="text-[0.88rem] leading-relaxed text-slate-600">
                 Offer NexWarranty extended warranty plans directly at your checkout or retail counter.
               </p>
             </div>
 
             <div data-reveal data-tilt className="glass-panel translate-y-6 rounded-2xl p-7 opacity-0 shadow-glass transition-all delay-100 duration-500 ease-out hover:-translate-y-1.5 data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100">
-              <div className="mb-4 text-3xl">🔒</div>
-              <h4 className="mb-2 text-lg text-navy">NexLock for Lenders</h4>
+              <div className="mb-4 text-3xl" aria-hidden="true">🔒</div>
+              <h3 className="mb-2 text-lg text-navy">NexLock for Lenders</h3>
               <p className="text-[0.88rem] leading-relaxed text-slate-600">
                 Protect EMI payments and finance risk with NexLock remote device locking for retailers and lenders.
               </p>
             </div>
 
             <div data-reveal data-tilt className="glass-panel translate-y-6 rounded-2xl p-7 opacity-0 shadow-glass transition-all delay-200 duration-500 ease-out hover:-translate-y-1.5 data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100">
-              <div className="mb-4 text-3xl">💻</div>
-              <h4 className="mb-2 text-lg text-navy">Nexus IT Solutions</h4>
+              <div className="mb-4 text-3xl" aria-hidden="true">💻</div>
+              <h3 className="mb-2 text-lg text-navy">Nexus IT Solutions</h3>
               <p className="text-[0.88rem] leading-relaxed text-slate-600">
                 Websites, apps, custom software and CRMs — built new, or maintained and modernized when they already exist.
               </p>
             </div>
 
             <div data-reveal data-tilt className="glass-panel translate-y-6 rounded-2xl p-7 opacity-0 shadow-glass transition-all delay-300 duration-500 ease-out hover:-translate-y-1.5 data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100">
-              <div className="mb-4 text-3xl">📈</div>
-              <h4 className="mb-2 text-lg text-navy">High Margin Share</h4>
+              <div className="mb-4 text-3xl" aria-hidden="true">📈</div>
+              <h3 className="mb-2 text-lg text-navy">High Margin Share</h3>
               <p className="text-[0.88rem] leading-relaxed text-slate-600">
                 Maximize revenue per unit with transparent commission structures and zero setup overhead.
               </p>
@@ -141,7 +141,7 @@ export default function Collaborate() {
             <div data-reveal className="glass-panel translate-y-6 rounded-2xl p-8 sm:p-12 opacity-0 shadow-glass-lg transition-all duration-700 ease-out data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100">
               <div className="mb-8 text-center">
                 <Eyebrow>DIRECT COLLABORATION FORM</Eyebrow>
-                <h3 className="mt-2 text-2xl sm:text-3xl text-navy">Submit Your Proposal</h3>
+                <h2 className="mt-2 text-2xl sm:text-3xl text-navy">Submit Your Proposal</h2>
                 <p className="mt-2 text-slate-600 text-sm">
                   Fill out the form below. Your request will be sent straight to our corporate desk at{' '}
                   <a href="mailto:info@nexusdig.in" className="font-semibold text-navy hover:text-cyan-500">
@@ -151,9 +151,9 @@ export default function Collaborate() {
               </div>
 
               {submitted && (
-                <div className="glass-notice mb-8 rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-5 text-center text-slate-800">
-                  <span className="text-2xl">✅</span>
-                  <h4 className="mt-2 font-semibold text-navy">Proposal Prepared!</h4>
+                <div role="status" className="glass-notice mb-8 rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-5 text-center text-slate-800">
+                  <span className="text-2xl" aria-hidden="true">✅</span>
+                  <h3 className="mt-2 font-semibold text-navy">Proposal Prepared!</h3>
                   <p className="mt-1 text-sm text-slate-600">
                     If your email app didn't open automatically, click below to send your details directly:
                   </p>
@@ -162,7 +162,7 @@ export default function Collaborate() {
                       `Company Name: ${formData.companyName}\nContact Person: ${formData.contactName}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nPartnership Type: ${formData.partnershipType}\n\nMessage:\n${formData.message}`
                     )}`}
                     className="mt-3 text-sm">
-                    ✉️ Send Email to info@nexusdig.in
+                    <span aria-hidden="true">✉️ </span>Send Email to info@nexusdig.in
                   </GlassButton>
                 </div>
               )}
@@ -170,12 +170,14 @@ export default function Collaborate() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                   <div>
-                    <label className="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-700">
+                    <label htmlFor="collab-company" className="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-700">
                       Company / Business Name *
                     </label>
                     <input
+                      id="collab-company"
                       type="text"
                       name="companyName"
+                      autoComplete="organization"
                       required
                       value={formData.companyName}
                       onChange={handleChange}
@@ -185,12 +187,14 @@ export default function Collaborate() {
                   </div>
 
                   <div>
-                    <label className="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-700">
+                    <label htmlFor="collab-contact" className="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-700">
                       Contact Person Name *
                     </label>
                     <input
+                      id="collab-contact"
                       type="text"
                       name="contactName"
+                      autoComplete="name"
                       required
                       value={formData.contactName}
                       onChange={handleChange}
@@ -202,12 +206,14 @@ export default function Collaborate() {
 
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
                   <div>
-                    <label className="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-700">
+                    <label htmlFor="collab-designation" className="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-700">
                       Designation
                     </label>
                     <input
+                      id="collab-designation"
                       type="text"
                       name="designation"
+                      autoComplete="organization-title"
                       value={formData.designation}
                       onChange={handleChange}
                       placeholder="e.g. Business Manager"
@@ -216,12 +222,15 @@ export default function Collaborate() {
                   </div>
 
                   <div>
-                    <label className="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-700">
+                    <label htmlFor="collab-email" className="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-700">
                       Business Email *
                     </label>
                     <input
+                      id="collab-email"
                       type="email"
+                      inputMode="email"
                       name="email"
+                      autoComplete="email"
                       required
                       value={formData.email}
                       onChange={handleChange}
@@ -231,12 +240,15 @@ export default function Collaborate() {
                   </div>
 
                   <div>
-                    <label className="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-700">
+                    <label htmlFor="collab-phone" className="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-700">
                       Phone Number *
                     </label>
                     <input
+                      id="collab-phone"
                       type="tel"
+                      inputMode="tel"
                       name="phone"
+                      autoComplete="tel"
                       required
                       value={formData.phone}
                       onChange={handleChange}
@@ -247,10 +259,11 @@ export default function Collaborate() {
                 </div>
 
                 <div>
-                  <label className="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-700">
+                  <label htmlFor="collab-type" className="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-700">
                     Partnership Category *
                   </label>
                   <select
+                    id="collab-type"
                     name="partnershipType"
                     value={formData.partnershipType}
                     onChange={handleChange}
@@ -265,10 +278,11 @@ export default function Collaborate() {
                 </div>
 
                 <div>
-                  <label className="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-700">
+                  <label htmlFor="collab-message" className="block mb-2 text-xs font-semibold uppercase tracking-wider text-slate-700">
                     Collaboration Details / Proposal *
                   </label>
                   <textarea
+                    id="collab-message"
                     name="message"
                     rows="5"
                     required
@@ -283,7 +297,7 @@ export default function Collaborate() {
                   <GlassButton
                     type="submit"
                     className="w-full sm:w-auto">
-                    <span>🤝 Submit Collaboration Proposal</span>
+                    <span><span aria-hidden="true">🤝 </span>Submit Collaboration Proposal</span>
                   </GlassButton>
                   <p className="mt-3 text-xs text-slate-500">
                     Submitting will open your mail client to send structured details to{' '}

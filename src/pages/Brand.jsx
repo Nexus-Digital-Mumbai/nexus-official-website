@@ -14,7 +14,7 @@ export default function Brand({ brand }) {
       <header className="relative overflow-hidden pt-[150px] pb-20">
         <Container className="grid grid-cols-1 items-center gap-12 md:grid-cols-[0.8fr_1.2fr]">
           <div className="logo-backplate glass-panel flex items-center justify-center rounded-2xl bg-white p-10 shadow-glass-lg">
-            <img src={brand.logo} alt={brand.name} className="h-auto w-full max-w-[240px] object-contain" />
+            <img src={brand.logo} alt={brand.name} decoding="async" className="h-auto w-full max-w-[240px] object-contain" />
           </div>
           <div>
             <Link to="/brands" className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 transition hover:text-navy">
@@ -49,7 +49,7 @@ export default function Brand({ brand }) {
             <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {brand.stores.map((s, i) => (
                 <li key={`${s.code}-${i}`} className="glass-panel overflow-hidden rounded-2xl shadow-glass">
-                  <img src={s.image} alt={`${brand.partner} training at ${s.store} ${s.branch}`} loading="lazy" className="aspect-[4/5] w-full object-cover" />
+                  <img src={s.image} alt={`${brand.partner} training at ${s.store} ${s.branch}`} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
                   <div className="p-5">
                     <p className="flex items-center gap-2 font-display text-[1.1rem] font-semibold text-slate-900">
                       <img src={top10Logo} alt={s.store} className="h-[1em] w-auto" />

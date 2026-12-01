@@ -192,11 +192,6 @@ export default function GradientText({
     >
       <span className="gradient-text__inner">
         <span className="gradient-text__content">{children}</span>
-        {glow > 0 ? (
-          <span className="gradient-text__glow" aria-hidden="true">
-            {children}
-          </span>
-        ) : null}
       </span>
     </span>
   );

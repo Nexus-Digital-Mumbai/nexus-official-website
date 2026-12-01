@@ -1,6 +1,8 @@
 import { serviceQuestions } from '../data/serviceQuestions';
+import { IT_SOLUTIONS_FAQS } from '../data/faqs';
 import GlassButton from '../components/GlassButton';
 import GradientText from '../components/GradientText';
+import FAQSection from '../components/FAQSection';
 import { Link } from 'react-router-dom';
 import Container from '../components/Container';
 import Eyebrow from '../components/Eyebrow';
@@ -86,7 +88,7 @@ export default function ITSolutions() {
       {/* ── HERO ─────────────────────────────────────────────────────── */}
       <header className="relative overflow-hidden pt-[150px] pb-24">
         <Container className="relative z-10 grid items-center gap-16 min-[960px]:grid-cols-[1.05fr_0.95fr]">
-          <div className="translate-y-6 opacity-0 animate-fade-up">
+          <div>
             <PillarBadge kind="services" className="mb-6" />
             <div className="mb-5 flex items-center gap-4">
               <PillarIcon id="it-solutions" />
@@ -111,7 +113,7 @@ export default function ITSolutions() {
               </GlassButton>
             </div>
           </div>
-          <div className="flex translate-y-6 justify-center opacity-0 animate-fade-up [animation-delay:250ms]">
+          <div className="flex justify-center">
             <ITBoardVisual />
           </div>
         </Container>
@@ -153,7 +155,7 @@ export default function ITSolutions() {
                 <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {g.services.map((s) => (
                     <li key={s.name} className="rounded-xl border border-navy/8 bg-white/70 p-4">
-                      <p className="mb-1 font-display text-[1rem] font-semibold text-navy">{s.name}</p>
+                      <h4 className="mb-1 font-display text-[1rem] font-semibold text-navy">{s.name}</h4>
                       <p className="text-[0.85rem] leading-snug text-slate-600">{s.desc}</p>
                     </li>
                   ))}
@@ -218,7 +220,7 @@ export default function ITSolutions() {
             <div className="flex flex-col gap-3">
               {[
                 { id: 'nexlock', to: '/nexlock', line: 'Smart device lock & EMI recovery platform' },
-                { id: 'nexwarranty', to: '/nexwarrenty', line: 'Extended warranty for appliances & electronics' },
+                { id: 'nexwarranty', to: '/nexwarranty', line: 'Extended warranty for appliances & electronics' },
               ].map((p) => (
                 <Link key={p.id} to={p.to} className="glass-panel flex items-center gap-4 rounded-2xl p-4 shadow-glass transition hover:translate-x-1 hover:shadow-glass-lg">
                   <PillarIcon id={p.id} size="h-11 w-11" iconSize={22} />
@@ -233,6 +235,14 @@ export default function ITSolutions() {
           </div>
         </Container>
       </section>
+
+      {/* ── FAQ ──────────────────────────────────────────────────────── */}
+      <FAQSection
+        id="it-faq"
+        title="IT Solutions questions, answered."
+        items={IT_SOLUTIONS_FAQS}
+        groupName="its-faq"
+      />
 
       {/* ── CTA ──────────────────────────────────────────────────────── */}
       <section className="py-24 sm:py-28">

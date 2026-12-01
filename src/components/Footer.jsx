@@ -30,8 +30,8 @@ const columns = [
 const legal = [
   { to: '/nexlock/privacy', label: 'NexLock Privacy Policy' },
   { to: '/nexlock/terms', label: 'NexLock Terms & Conditions' },
-  { to: '/nexwarrenty/privacy', label: 'NexWarranty Privacy Policy' },
-  { to: '/nexwarrenty/terms', label: 'NexWarranty Terms & Conditions' },
+  { to: '/nexwarranty/privacy', label: 'NexWarranty Privacy Policy' },
+  { to: '/nexwarranty/terms', label: 'NexWarranty Terms & Conditions' },
 ];
 
 export default function Footer() {
@@ -67,6 +67,10 @@ export default function Footer() {
         <img
           src="/nexus-emblem.png"
           alt=""
+          width="691"
+          height="624"
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-contain filter grayscale invert"
         />
       </div>
@@ -80,6 +84,10 @@ export default function Footer() {
               <img
                 src="/nexus-logo-white.png"
                 alt="NEXUS"
+                width="353"
+                height="120"
+                loading="lazy"
+                decoding="async"
                 className="h-9 w-auto object-contain"
               />
             </Link>
@@ -88,8 +96,8 @@ export default function Footer() {
             </p>
             <p className="mt-2 lg:mt-4 flex flex-wrap items-center gap-x-2 text-xs text-slate-400">
               Design And Developed by
-              <a href="https://www.dimisi.tech/" className="inline-flex min-h-6 lg:min-h-11 items-center rounded">
-                <img src={dimisiLogo} alt="Dimisi" className="h-auto w-20 lg:w-28" />
+              <a href="https://www.dimisi.tech/" rel="noopener noreferrer" className="inline-flex min-h-6 lg:min-h-11 items-center rounded">
+                <img src={dimisiLogo} alt="Dimisi" width="2170" height="725" loading="lazy" decoding="async" className="h-auto w-20 lg:w-28" />
               </a>
             </p>
           </div>

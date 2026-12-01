@@ -11,7 +11,7 @@ const CTA_OPTIONS = [
     desc: 'Start a project',
     to: '/collaborate?type=it-new',
     icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M12 20h9" />
         <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
       </svg>
@@ -22,7 +22,7 @@ const CTA_OPTIONS = [
     desc: 'See NexLock',
     to: '/nexlock',
     icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <polyline points="16 18 22 12 16 6" />
         <polyline points="8 6 2 12 8 18" />
       </svg>
@@ -30,10 +30,10 @@ const CTA_OPTIONS = [
   },
   {
     title: 'I want to protect an appliance or device',
-    desc: "See NexWarranty plans",
-    to: '/nexwarrenty',
+    desc: 'See NexWarranty plans',
+    to: '/nexwarranty',
     icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
       </svg>
     ),
@@ -68,7 +68,7 @@ function InteractiveCtaCard({ item }) {
       </div>
 
       {/* Animated Right Arrow */}
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--glass-edge)] bg-cyan-500/5 text-navy transition-all duration-300 group-hover:border-cyan-400/50 group-hover:bg-cyan-500/20 group-hover:text-[var(--glass-active)] group-hover:translate-x-1.5">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--glass-edge)] bg-cyan-500/5 text-navy transition-all duration-300 group-hover:border-cyan-400/50 group-hover:bg-cyan-500/20 group-hover:text-[var(--glass-active)] group-hover:translate-x-1.5" aria-hidden="true">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           <path d="M5 12h14" />
           <path d="m12 5 7 7-7 7" />

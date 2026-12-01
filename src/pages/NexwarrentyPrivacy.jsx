@@ -97,11 +97,11 @@ export default function NexwarrentyPrivacy() {
         title={
           <>
             <span className="text-gradient-brand">Privacy Policy</span>
-            {' '}for Nexwarrenty
+            {' '}for NexWarranty
           </>
         }
         lede="At Nexus Digital, we maintain the highest levels of security standards. This policy explains how we collect, use, and protect your Digital Personal Data in compliance with applicable laws of India."
-        ctaButtons={[{ label: '← Back to Nexwarrenty', to: '/nexwarrenty', secondary: true }]}
+        ctaButtons={[{ label: '← Back to NexWarranty', to: '/nexwarranty', secondary: true }]}
         style={{ minHeight: '44vh', paddingTop: '120px', paddingBottom: '2rem' }}
       />
 
@@ -119,7 +119,7 @@ export default function NexwarrentyPrivacy() {
               </span>
               <div>
                 <p className="font-mono text-xs tracking-widest text-slate-500 uppercase">
-                  Nexwarrenty — Nexus Digital
+                  NexWarranty — Nexus Digital
                 </p>
                 <p className="text-sm font-semibold text-slate-800">
                   Last Updated: 06 July 2026
@@ -266,8 +266,8 @@ export default function NexwarrentyPrivacy() {
               <p className="mb-3 text-[0.95rem] leading-relaxed text-slate-600">
                 Customers or Data Principals can raise grievances, requests, or any queries related to their personal data:
               </p>
-              <a href="mailto:happytoassist@nexusdigital.in" className="inline-flex items-center gap-2 font-semibold text-indigo-600 transition-colors hover:text-pink-600">
-                <span>✉</span> happytoassist@nexusdigital.in
+              <a href="mailto:info@nexusdig.in" className="inline-flex items-center gap-2 font-semibold text-indigo-600 transition-colors hover:text-pink-600">
+                <span aria-hidden="true">✉</span> info@nexusdig.in
               </a>
             </div>
 
