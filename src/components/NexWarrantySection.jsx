@@ -22,7 +22,7 @@ function MagneticExplorePlansButton() {
   return (
     <SpecularButton
       ref={btnRef}
-      to="/nexwarrenty"
+      to="/nexwarranty"
       className="inline-flex items-center gap-2 rounded-full bg-[#061A40] px-7 py-3 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(6,26,64,0.22)] transition-colors duration-300 hover:bg-[#0057D9] hover:shadow-[0_10px_25px_rgba(0,87,217,0.35)]"
     >
       <span>Explore NexWarranty</span>
@@ -103,7 +103,7 @@ export default function NexWarrantySection() {
                 data-pill
                 className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-50/70 px-3.5 py-2 text-xs font-semibold text-[#061A40] shadow-sm transition-transform duration-200 hover:scale-105"
               >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#007BFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#007BFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 </svg>
                 Zero Depreciation
@@ -112,7 +112,7 @@ export default function NexWarrantySection() {
                 data-pill
                 className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-50/70 px-3.5 py-2 text-xs font-semibold text-[#061A40] shadow-sm transition-transform duration-200 hover:scale-105"
               >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#007BFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#007BFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
                 100% Coverage
@@ -131,7 +131,7 @@ export default function NexWarrantySection() {
             {/* CTA Button */}
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <MagneticExplorePlansButton />
-              <Link to="/nexwarrenty#calculator" className="font-semibold text-[#0057D9] hover:underline">Calculate a plan price</Link>
+              <Link to="/nexwarranty#calculator" className="font-semibold text-[#0057D9] hover:underline">Calculate a plan price</Link>
             </div>
           </div>
 

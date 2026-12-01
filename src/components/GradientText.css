@@ -35,6 +35,7 @@
 .gradient-text__inner {
   position: relative;
   display: inline-block;
+  filter: drop-shadow(0 0 0.28em color-mix(in srgb, var(--gt-accent) calc(var(--gt-glow, 0.4) * 50%), transparent));
 }
 
 .gradient-text__content {
@@ -45,20 +46,6 @@
   -webkit-text-fill-color: transparent;
 }
 
-.gradient-text__glow {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: var(--gt-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: blur(0.3em) saturate(1.4);
-  opacity: var(--gt-glow);
-  pointer-events: none;
-  user-select: none;
-}
-
 .gradient-text--on-dark {
   --gt-base: color-mix(in srgb, var(--color-electric) 60%, var(--color-ice));
   --gt-accent: var(--color-cyan);
@@ -67,5 +54,4 @@
 
 @media (forced-colors: active) {
   .gradient-text__content { -webkit-text-fill-color: CanvasText; }
-  .gradient-text__glow { display: none; }
 }

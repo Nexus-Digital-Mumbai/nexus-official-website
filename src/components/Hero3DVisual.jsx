@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { motion, useInView, useMotionValue, useSpring } from 'framer-motion';
 import './Hero3DVisual.css';
@@ -81,7 +81,7 @@ export default function Hero3DVisual() {
         ))}
         <div ref={emblem} className="hero-emblem__mark">
           <div className="hero-emblem__silhouette">
-            <img src="/nexus-emblem.png" alt="" draggable="false" />
+            <img src="/nexus-emblem.png" alt="" width="691" height="624" draggable="false" />
             <span className="hero-emblem__finish"><span /></span>
           </div>
         </div>
